@@ -1,0 +1,65 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Twenty-two prime factors on a twenty-square board"
+  description: "A connected, duplicate-free 20-cell lattice board admits 22 tilings, whose distinct tile representatives each pass a sufficient primeness test."
+  authors: ["MathResearch (Lean development by OpenAI Codex)"]
+  responsible_maintainers: ["Jared Whalen, MathResearch"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05B45"]
+sources:
+  - title: "Twenty-two prime factors on a twenty-square board"
+    type: "project paper"
+    relationship: "formalizes"
+    note: "This project's paper and atlas present the construction. Historical priority for the factor count remains undetermined."
+  - title: "Maximum number of prime polyomino factors"
+    authors: ["Gordon Hamilton"]
+    id: "OEIS A380455"
+    location: "https://oeis.org/A380455"
+    relationship: "background"
+  - title: "Number of prime polyominoes"
+    authors: ["Drake Thomas"]
+    id: "OEIS A342430"
+    location: "https://oeis.org/A342430"
+    relationship: "background"
+  - title: "Multiply halvable polyominoes"
+    authors: ["Dmitry Kamenetsky"]
+    id: "OEIS A401884"
+    location: "https://oeis.org/A401884"
+    relationship: "background"
+related_formalizations: []
+status:
+  scope: "Existence and validity of 22 distinct prime factors for one connected board. The executable primeness predicate is a sufficient criterion specialized to areas five and ten. The independent computational proofs of global optimality and uniqueness are outside the Lean theorem."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+    - method: "agent"
+      models: ["OpenAI Codex"]
+      framework: "Codex desktop"
+      tool_setup: "Lean 4 kernel reduction with decide +kernel; Python and native programs for the underlying certificate and two separate finite enumerations."
+      cost:
+        wall_time: "Not tracked"
+        spend_usd: "Subscription-based; no incremental provider cost"
+        hardware: "Local Windows workstation"
+      prompting_notes: "Jared requested that the system pursue open mathematics using included quota, verify candidate proofs, and distinguish his role from the AI's."
+  spend_usd: "Subscription-based; no incremental provider cost"
+  notes: "Jared Whalen initiated the project. OpenAI Codex developed the mathematics, implementation, formal proof and exposition."
+fidelity:
+  divergences: "The formal statement uses finite lists and Boolean predicates for this concrete construction. It leaves general equivalence to the usual polyomino definitions and the global extremal census to the paper and computation."
+review:
+  status: "Self-assessed"
+  reviewers: []
+  notes: "The ported solution was checked locally with Lean 4.33.1 and its main theorem reports no axiom dependencies. No independent human referee has certified this proof."
+alignment:
+  namespace: "HamiltonTwenty"
+  statements:
+    - source: "Construction and verification in the project paper"
+      lean: "HamiltonTwenty.exists_board_with_twenty_two_prime_factors"
+      module: "Solution"
+      status: "proved"
+      note: "Checks coverage, connectivity, the finite primeness criterion and pairwise incongruence."
+acknowledgements: "Gordon Hamilton posed the extremal question. Drake Thomas documented prime polyominoes, and Dmitry Kamenetsky documented related congruent halvings."
