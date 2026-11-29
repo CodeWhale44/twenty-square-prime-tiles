@@ -34,7 +34,7 @@ status:
   scope: "Existence and validity of 22 distinct prime factors for one connected board. The executable primeness predicate is a sufficient criterion specialized to areas five and ten. The independent computational proofs of global optimality and uniqueness are outside the Lean theorem."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 automation:
   methods:
     - method: "agent"
@@ -53,7 +53,7 @@ fidelity:
 review:
   status: "Self-assessed"
   reviewers: []
-  notes: "The ported solution was checked locally with Lean 4.33.1 and its main theorem reports no axiom dependencies. No independent human referee has certified this proof."
+  notes: "The Linux CI comparator passed with Lean 4.35.0-rc2. For HamiltonTwenty.exists_board_with_twenty_two_prime_factors the pinned toolchain reports propext, Classical.choice and Quot.sound. NanoDa accepted the export, and con-ron accepted 1831 declarations. Local Lean 4.33.1 reported no axiom dependencies for the same source theorem. Independent human review remains pending. Run: https://github.com/CodeWhale44/twenty-square-prime-tiles/actions/runs/46219744345/attempts/2"
 alignment:
   namespace: "HamiltonTwenty"
   statements:
